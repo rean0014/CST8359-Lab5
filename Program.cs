@@ -14,6 +14,10 @@ namespace Lab5
             builder.Services.AddDbContext<ApplicationDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+            // Add Swagger
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
@@ -22,6 +26,10 @@ namespace Lab5
                 var context = scope.ServiceProvider.GetRequiredService<ApplicationDbContext>();
                 DbInitializer.Initialize(context);
             }
+
+            // Enable Swagger UI
+            app.UseSwagger();
+            app.UseSwaggerUI();
 
             app.UseHttpsRedirection();
             app.UseAuthorization();
